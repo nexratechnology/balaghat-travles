@@ -1,13 +1,14 @@
 # Balaghat Tour and Travels
 
-Production-ready React and Vite website for Balaghat Tour and Travels.
+Production-ready React + Vite website for Balaghat Tour and Travels, prepared for deployment on Vercel and the domain `balaghattravels.com`.
 
-## Tech Stack
+## Stack
 
 - React 19
 - React Router
 - Vite
 - ESLint
+- Playwright
 
 ## Local Development
 
@@ -16,16 +17,30 @@ npm install
 npm run dev
 ```
 
-## Quality Checks
+## Production Checks
 
 ```bash
 npm run lint
 npm run build
+npm run test:e2e
 ```
 
-## Project Notes
+## Deployment
 
-- Home page uses a full-screen background video from `public/media/home-bg-video.mp4`.
-- Contact enquiries open WhatsApp with a prefilled booking message.
-- Routing currently uses `HashRouter`, which is suitable for static hosting without server-side SPA rewrites.
-# balaghat-travles
+- Hosting target: Vercel
+- Primary domain: `balaghattravels.com`
+- Routing mode: `HashRouter`
+
+Because the app uses `HashRouter`, route handling works safely on static hosting without extra SPA rewrite rules.
+
+## Key Production Notes
+
+- Home, packages, gallery, and contact pages use animated hero/image sections with responsive fallbacks.
+- Contact and newsletter flows open WhatsApp with prefilled messages.
+- Privacy Policy and Terms of Service pages are included and routed.
+- Image loading is optimized with eager loading for priority hero assets and lazy loading for non-critical images.
+- Reduced-motion users get a safer experience through motion fallbacks in CSS.
+
+## Repository
+
+- Remote: `https://github.com/nexratechnology/balaghat-travles.git`

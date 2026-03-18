@@ -1,22 +1,69 @@
+import { useEffect, useState } from 'react'
 import SectionHeader from '../components/SectionHeader'
-import { featuredPackages, packageCatalogue } from '../data/siteContent'
+import { featuredPackages, mediaGallery, packageCatalogue } from '../data/siteContent'
 
 function PackagesPage() {
+  const packageHeroImages = mediaGallery.slice(0, 6).map((item) => item.image)
+  const [activeHeroImage, setActiveHeroImage] = useState(0)
+  const [typedLine, setTypedLine] = useState('')
+
+  useEffect(() => {
+    const finalText = 'and scenic road journeys.'
+
+    if (typedLine === finalText) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(() => {
+      setTypedLine(finalText.slice(0, typedLine.length + 1))
+    }, 32)
+
+    return () => window.clearTimeout(timeout)
+  }, [typedLine])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveHeroImage((current) => (current + 1) % packageHeroImages.length)
+    }, 4500)
+
+    return () => window.clearInterval(interval)
+  }, [packageHeroImages.length])
+
   return (
     <>
-      <section className="page-hero section-shell">
-        <p className="eyebrow">Tour Packages</p>
-        <h1>Tour packages for temple circuits, family trips, and scenic road journeys.</h1>
-        <p className="page-hero__text">
-          Browse popular routes, trip formats, and package types for India, Nepal, and Bhutan travel.
-        </p>
+      <section className="section-shell packages-hero reveal">
+        <div className="packages-hero__media">
+          {packageHeroImages.map((image, index) => (
+            <img
+              alt=""
+              aria-hidden="true"
+              className={`packages-hero__image${index === activeHeroImage ? ' packages-hero__image--active' : ''}`}
+              decoding="async"
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              key={image}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              src={image}
+            />
+          ))}
+          <div className="packages-hero__overlay" />
+          <div className="packages-hero__content">
+            <p className="eyebrow eyebrow--light">Tour Packages</p>
+            <h1>
+              <span>Tour packages for temple circuits, family trips,</span>
+              <span className="packages-hero__typed">{typedLine || 'and scenic road journeys.'}</span>
+            </h1>
+            <p className="page-hero__text">
+              Browse popular routes, trip formats, and package types for India, Nepal, and Bhutan travel.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section className="section-shell">
+      <section className="section-shell packages-catalogue">
         <SectionHeader eyebrow="Catalogue" title="Popular packages for direct enquiries and quick route understanding." />
-        <div className="card-grid card-grid--three">
+        <div className="card-grid card-grid--three packages-catalogue__grid">
           {packageCatalogue.map((item) => (
-            <article className="glass-card package-card" key={item.title}>
+            <article className="glass-card package-card package-card--catalogue" key={item.title}>
               <div className="package-card__meta">
                 <span>{item.duration}</span>
                 <span>{item.category}</span>

@@ -3,6 +3,9 @@ export const company = {
   phoneLabel: '+91 7999559232',
   phoneHref: 'tel:+917999559232',
   whatsappHref: 'https://wa.me/917999559232',
+  emailLabel: 'info@balaghattours.com',
+  emailHref: 'mailto:info@balaghattours.com',
+  instagramHref: 'https://www.instagram.com/',
   tagline: 'Road journeys from Balaghat across India, Nepal, Bhutan, and custom spiritual circuits.',
 }
 
@@ -39,32 +42,135 @@ export const touristHighlights = [
   {
     title: 'Ayodhya',
     subtitle: 'Ram Mandir and sacred city route',
-    image: '/media/ayodhya-ram-mandir.jpg',
+    image: '/media/pexels-iskcontvdhaka-12462435.jpg',
     description: 'A high-demand pilgrimage destination for temple darshan, family tours, and festive departures.',
   },
   {
     title: 'Bhedaghat',
     subtitle: 'Marble rocks and Dhuandhar Falls',
-    image: '/media/bhedaghat-marble-rocks.jpg',
+    image: '/media/pexels-clickerhappy-804463.jpg',
     description: 'Scenic stop loved for boat rides, waterfall views, and nature-focused short journeys.',
   },
   {
     title: 'Varanasi',
     subtitle: 'Kashi Vishwanath and Ganga ghats',
-    image: '/media/varanasi-ghats.jpg',
+    image: '/media/pexels-koushalya-karthikeyan-605468635-18362040.jpg',
     description: 'A spiritual classic for darshan, Ganga Aarti, and heritage experiences across the old city.',
   },
   {
     title: 'Lumbini',
     subtitle: 'Birthplace of Lord Buddha',
-    image: '/media/lumbini-mayadevi.jpg',
+    image: '/media/pexels-pixabay-208745.jpg',
     description: 'A peaceful Nepal route for pilgrimage groups, spiritual travelers, and cross-border tours.',
   },
   {
     title: 'Pokhara',
     subtitle: 'Phewa Lake and Himalayan views',
-    image: '/media/pokhara-valley.jpg',
+    image: '/media/pexels-bri-schneiter-28802-346529.jpg',
     description: 'A scenic family favorite with mountain atmosphere, lake views, and comfortable leisure pacing.',
+  },
+]
+
+export const mediaGallery = [
+  {
+    tag: 'Scenic Drive',
+    title: 'Mountain View Routes',
+    image: '/media/pexels-bri-schneiter-28802-346529.jpg',
+  },
+  {
+    tag: 'Pilgrimage',
+    title: 'Temple Departure Moments',
+    image: '/media/pexels-iskcontvdhaka-12462435.jpg',
+  },
+  {
+    tag: 'Nature',
+    title: 'Waterfall and River Stops',
+    image: '/media/pexels-clickerhappy-804463.jpg',
+  },
+  {
+    tag: 'Road Travel',
+    title: 'Comfortable Group Journeys',
+    image: '/media/pexels-etha-34545-128234.jpg',
+  },
+  {
+    tag: 'Wildlife',
+    title: 'Forest and Safari Routes',
+    image: '/media/pexels-george-desipris-760984.jpg',
+  },
+  {
+    tag: 'Leisure',
+    title: 'Lakeside Relaxed Tours',
+    image: '/media/pexels-haleyve-2087391.jpg',
+  },
+  {
+    tag: 'Adventure',
+    title: 'Highland Exploration',
+    image: '/media/pexels-icon0-733193.jpg',
+  },
+  {
+    tag: 'Island Scenic',
+    title: 'Blue Water Experiences',
+    image: '/media/pexels-imauritian-5729118.jpg',
+  },
+  {
+    tag: 'Hills',
+    title: 'Trail and Valley Discoveries',
+    image: '/media/pexels-infinityadventure-5011497.jpg',
+  },
+  {
+    tag: 'Spiritual India',
+    title: 'Temple Architecture Views',
+    image: '/media/pexels-koushalya-karthikeyan-605468635-18362040.jpg',
+  },
+  {
+    tag: 'Panorama',
+    title: 'Open Landscape Travel',
+    image: '/media/pexels-julius-silver-240301-870711.jpg',
+  },
+  {
+    tag: 'Cultural Route',
+    title: 'Historic City Circuits',
+    image: '/media/pexels-maoriginalphotography-1485894.jpg',
+  },
+  {
+    tag: 'Roadside Escape',
+    title: 'Nature and Travel Balance',
+    image: '/media/pexels-minan1398-853168.jpg',
+  },
+  {
+    tag: 'Temple Tour',
+    title: 'Sacred Route Highlights',
+    image: '/media/pexels-pankaj-chauhan-356113212-30218191.jpg',
+  },
+  {
+    tag: 'Spiritual Stop',
+    title: 'Darshan Journey Frames',
+    image: '/media/pexels-pankaj-chauhan-356113212-30218192.jpg',
+  },
+  {
+    tag: 'Landscape',
+    title: 'Classic Scenic Outlooks',
+    image: '/media/pexels-pixabay-247431.jpg',
+  },
+  {
+    tag: 'Nature Trail',
+    title: 'River and Mountain Crossings',
+    image: '/media/pexels-pixabay-460672.jpg',
+  },
+  {
+    tag: 'Beach Escape',
+    title: 'Extended Holiday Add-ons',
+    image: '/media/pexels-sastra-ferdian-306421-891407.jpg',
+  },
+  {
+    tag: 'Journey Memory',
+    title: 'Travel Story Visuals',
+    image: '/media/pexels-souvenirpixels-1531660.jpg',
+  },
+  {
+    tag: 'Featured',
+    title: 'Signature Temple Experience',
+    image: '/media/temple-trip.jpg',
   },
 ]
 

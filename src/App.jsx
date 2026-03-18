@@ -5,6 +5,8 @@ import ContactPage from './pages/ContactPage'
 import GalleryPage from './pages/GalleryPage'
 import HomePage from './pages/HomePage'
 import PackagesPage from './pages/PackagesPage'
+import PrivacyPage from './pages/PrivacyPage'
+import TermsPage from './pages/TermsPage'
 import './App.css'
 
 function App() {
@@ -17,6 +19,8 @@ function App() {
           <Route element={<PackagesPage />} path="packages" />
           <Route element={<GalleryPage />} path="gallery" />
           <Route element={<ContactPage />} path="contact" />
+          <Route element={<PrivacyPage />} path="privacy" />
+          <Route element={<TermsPage />} path="terms" />
           <Route element={<Navigate replace to="/" />} path="*" />
         </Route>
       </Routes>

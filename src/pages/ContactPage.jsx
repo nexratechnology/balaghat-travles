@@ -1,9 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import SectionHeader from '../components/SectionHeader'
-import { company, faqs } from '../data/siteContent'
+import { company, faqs, mediaGallery } from '../data/siteContent'
 
 function ContactPage() {
   const [error, setError] = useState('')
+  const [typedLine, setTypedLine] = useState('')
+  const [activeHeroImage, setActiveHeroImage] = useState(0)
+  const contactHeroImages = mediaGallery.slice(4, 10).map((item) => item.image)
+
+  useEffect(() => {
+    const finalText = 'booking support, and route guidance.'
+
+    if (typedLine === finalText) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(() => {
+      setTypedLine(finalText.slice(0, typedLine.length + 1))
+    }, 32)
+
+    return () => window.clearTimeout(timeout)
+  }, [typedLine])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveHeroImage((current) => (current + 1) % contactHeroImages.length)
+    }, 4500)
+
+    return () => window.clearInterval(interval)
+  }, [contactHeroImages.length])
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -40,12 +65,32 @@ function ContactPage() {
 
   return (
     <>
-      <section className="page-hero section-shell">
-        <p className="eyebrow">Contact And Booking</p>
-        <h1>Contact the team for tour planning, booking support, and route guidance.</h1>
-        <p className="page-hero__text">
-          Call directly or send your trip details on WhatsApp for faster planning and confirmation.
-        </p>
+      <section className="section-shell contact-hero reveal">
+        <div className="contact-hero__media">
+          {contactHeroImages.map((image, index) => (
+            <img
+              alt=""
+              aria-hidden="true"
+              className={`contact-hero__image${index === activeHeroImage ? ' contact-hero__image--active' : ''}`}
+              decoding="async"
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              key={image}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              src={image}
+            />
+          ))}
+          <div className="contact-hero__overlay" />
+          <div className="contact-hero__content">
+            <p className="eyebrow eyebrow--light">Contact And Booking</p>
+            <h1>
+              <span>Contact the team for tour planning,</span>
+              <span className="contact-hero__typed">{typedLine || 'booking support, and route guidance.'}</span>
+            </h1>
+            <p className="page-hero__text">
+              Call directly or send your trip details on WhatsApp for faster planning and confirmation.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="section-shell contact-layout">
@@ -71,7 +116,7 @@ function ContactPage() {
           </div>
         </article>
 
-        <form className="glass-card enquiry-form" onSubmit={handleSubmit}>
+        <form className="glass-card enquiry-form" noValidate onSubmit={handleSubmit}>
           <h3>Quick Enquiry Form</h3>
           <div className="form-grid">
             <label>

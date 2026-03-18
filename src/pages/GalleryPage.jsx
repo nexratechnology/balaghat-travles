@@ -1,66 +1,103 @@
+import { useEffect, useState } from 'react'
 import SectionHeader from '../components/SectionHeader'
-import { galleryCards } from '../data/siteContent'
+import { mediaGallery } from '../data/siteContent'
 
 function GalleryPage() {
+  const featuredGallery = mediaGallery.slice(0, 10)
+  const galleryHeroImages = mediaGallery.slice(8, 14).map((item) => item.image)
+  const [typedLine, setTypedLine] = useState('')
+  const [activeHeroImage, setActiveHeroImage] = useState(0)
+
+  useEffect(() => {
+    const finalText = 'and moving visual stories from the journey.'
+
+    if (typedLine === finalText) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(() => {
+      setTypedLine(finalText.slice(0, typedLine.length + 1))
+    }, 32)
+
+    return () => window.clearTimeout(timeout)
+  }, [typedLine])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveHeroImage((current) => (current + 1) % galleryHeroImages.length)
+    }, 4500)
+
+    return () => window.clearInterval(interval)
+  }, [galleryHeroImages.length])
+
   return (
     <>
-      <section className="page-hero section-shell">
-        <p className="eyebrow">Gallery And Media</p>
-        <h1>Travel moments, destination photos, and video highlights from the journey.</h1>
-        <p className="page-hero__text">
-          This gallery highlights temple visits, group tours, scenic routes, and travel footage from the road.
-        </p>
-      </section>
-
-      <section className="section-shell">
-        <SectionHeader
-          eyebrow="Media Layout"
-          title="Real travel visuals from Balaghat Tour and Travels."
-          text="The first images and video are now integrated into the gallery."
-        />
-        <div className="gallery-grid gallery-grid--media">
-          <article className="glass-card gallery-card gallery-card--large">
-            <img alt="Temple travel experience" className="gallery-card__media" src="/media/temple-trip.jpg" />
-            <div className="gallery-card__content">
-              <span className="tag">Temple Tour</span>
-              <h3>Spiritual destination visits</h3>
-              <p>Real travel photography from a temple stop on the journey.</p>
-            </div>
-          </article>
-          <article className="glass-card gallery-card gallery-card--large">
-            <img alt="Group tour travelers" className="gallery-card__media" src="/media/group-tour.jpg" />
-            <div className="gallery-card__content">
-              <span className="tag">Group Departure</span>
-              <h3>Community and family group tours</h3>
-              <p>Group travel moments that highlight shared pilgrimage and road-trip experiences.</p>
-            </div>
-          </article>
-          <article className="glass-card gallery-card gallery-card--video">
-            <video className="gallery-card__media gallery-card__media--video" controls playsInline preload="metadata">
-              <source src="/media/journey-video.mp4" type="video/mp4" />
-            </video>
-            <div className="gallery-card__content">
-              <span className="tag">Travel Video</span>
-              <h3>Journey footage from the road</h3>
-              <p>Travel clips help visitors understand the on-route experience before making an enquiry.</p>
-            </div>
-          </article>
-          {galleryCards.map((item) => (
-            <article className="glass-card gallery-card" key={item.title}>
-              <span className="tag">{item.tag}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
+      <section className="section-shell contact-hero reveal">
+        <div className="contact-hero__media">
+          {galleryHeroImages.map((image, index) => (
+            <img
+              alt=""
+              aria-hidden="true"
+              className={`contact-hero__image${index === activeHeroImage ? ' contact-hero__image--active' : ''}`}
+              decoding="async"
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              key={image}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              src={image}
+            />
           ))}
+          <div className="contact-hero__overlay" />
+          <div className="contact-hero__content">
+            <p className="eyebrow eyebrow--light">Gallery And Media</p>
+            <h1>
+              <span>Travel moments, destination photos,</span>
+              <span className="contact-hero__typed">{typedLine || 'and moving visual stories from the journey.'}</span>
+            </h1>
+            <p className="page-hero__text">
+              The gallery now uses your image collection in connected sliding and mosaic layouts instead of scattered
+              single-image cards.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="section-shell media-note">
-        <div className="glass-card narrative-card">
-          <h3>More Travel Memories</h3>
-          <p>
-            More destination photos, vehicle images, and departure moments can be added here as the gallery grows.
-          </p>
+      <section className="section-shell gallery-reel">
+        <SectionHeader
+          eyebrow="Visual Reel"
+          title="An auto-moving travel reel built from your current media set."
+          text="This strip keeps multiple destinations visible at once and continuously rotates them for a more production-ready presentation."
+        />
+        <div className="journey-reel__viewport">
+          <div className="journey-reel__track journey-reel__track--gallery">
+            {[...mediaGallery, ...mediaGallery].map((item, index) => (
+              <article className="journey-reel__card journey-reel__card--gallery" key={`${item.title}-gallery-${index}`}>
+                <img alt={item.title} className="journey-reel__image" decoding="async" loading="lazy" src={item.image} />
+                <div className="journey-reel__overlay">
+                  <span>{item.tag}</span>
+                  <strong>{item.title}</strong>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-shell gallery-showcase">
+        <SectionHeader
+          eyebrow="Travel Collection"
+          title="A multi-image showcase for pilgrimage, scenic, and family journeys."
+          text="The photos below are arranged as one larger collection so the page feels cohesive."
+        />
+        <div className="gallery-grid gallery-grid--media gallery-grid--stacked">
+          {featuredGallery.map((item) => (
+            <article className="glass-card gallery-card gallery-card--large" key={item.title}>
+              <img alt={item.title} className="gallery-card__media gallery-card__media--photo" decoding="async" loading="lazy" src={item.image} />
+              <div className="gallery-card__content">
+                <span className="tag">{item.tag}</span>
+                <h3>{item.title}</h3>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </>
