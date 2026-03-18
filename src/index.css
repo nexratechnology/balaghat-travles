@@ -1,0 +1,98 @@
+:root {
+  font-family: 'Trebuchet MS', 'Gill Sans', 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #3d332c;
+  background:
+    linear-gradient(180deg, #fff8ef 0%, #f8f1e7 52%, #f4efe7 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --ink-strong: #2e241e;
+  --ink-soft: #66574d;
+  --accent-deep: #8e3a1d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(180deg, #fff8ef 0%, #f7efe5 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)),
+    radial-gradient(circle at 20% 10%, rgba(255, 214, 153, 0.22), transparent 24%),
+    radial-gradient(circle at 85% 20%, rgba(255, 178, 120, 0.16), transparent 20%),
+    repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 32px,
+      rgba(132, 95, 59, 0.025) 32px,
+      rgba(132, 95, 59, 0.025) 64px
+    );
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 78%, rgba(30, 109, 93, 0.08), transparent 14%),
+    radial-gradient(circle at 88% 72%, rgba(163, 81, 43, 0.08), transparent 15%);
+  pointer-events: none;
+  z-index: -3;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  color: var(--ink-strong);
+}
+
+p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+#root {
+  min-height: 100vh;
+}
