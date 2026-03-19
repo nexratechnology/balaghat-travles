@@ -4,6 +4,8 @@ import ScrollToTop from './ScrollToTop'
 import { company, navItems } from '../data/siteContent'
 import useReveal from '../hooks/useReveal'
 
+const LOGO_SRC = '/BTT%20Logo.jpeg'
+
 function Layout() {
   useReveal()
   const [newsletterEmail, setNewsletterEmail] = useState('')
@@ -34,6 +36,7 @@ function Layout() {
               <span>Group and Family Bookings</span>
             </div>
             <div className="top-strip top-strip--contact">
+              <span className="top-strip__owner">Dr.Dharmendra Pardhi</span>
               <a href={company.phoneHref}>{company.phoneLabel}</a>
               <a href={company.whatsappHref} target="_blank" rel="noreferrer">
                 WhatsApp Support
@@ -44,7 +47,7 @@ function Layout() {
 
         <div className="site-header__inner">
           <NavLink className="brand-lockup" to="/">
-            <img alt="Balaghat Tour and Travels logo" className="brand-mark brand-mark--image" decoding="async" fetchPriority="high" src="/media/logo-btt.png" />
+            <img alt="Balaghat Tour and Travels logo" className="brand-mark brand-mark--image" decoding="async" fetchPriority="high" src={LOGO_SRC} />
             <span className="brand-copy">
               <span className="brand-title">{company.name}</span>
               <span className="brand-subtitle">Road journeys across India, Nepal, and Bhutan</span>
@@ -96,7 +99,7 @@ function Layout() {
         <div className="site-footer__inner">
           <div className="footer-grid">
             <div className="footer-column">
-              <img alt="Balaghat Tour and Travels logo" className="footer-logo" decoding="async" loading="lazy" src="/media/logo-btt.png" />
+              <img alt="Balaghat Tour and Travels logo" className="footer-logo" decoding="async" loading="lazy" src={LOGO_SRC} />
               <div className="footer-copy">
                 <p>{company.tagline}</p>
               </div>
