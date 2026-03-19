@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import ScrollToTop from './ScrollToTop'
 import { company, navItems } from '../data/siteContent'
 import useReveal from '../hooks/useReveal'
@@ -9,6 +9,12 @@ const LOGO_SRC = '/BTT%20Logo.jpeg'
 function Layout() {
   useReveal()
   const [newsletterEmail, setNewsletterEmail] = useState('')
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    setIsMobileNavOpen(false)
+  }, [location.pathname])
 
   const handleNewsletterSubmit = (event) => {
     event.preventDefault()
@@ -54,7 +60,20 @@ function Layout() {
             </span>
           </NavLink>
 
-          <div className="nav-panel">
+          <button
+            aria-controls="site-navigation"
+            aria-expanded={isMobileNavOpen}
+            aria-label={isMobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="mobile-nav-toggle"
+            onClick={() => setIsMobileNavOpen((open) => !open)}
+            type="button"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <div className={`nav-panel${isMobileNavOpen ? ' nav-panel--open' : ''}`} id="site-navigation">
             <nav className="main-nav" aria-label="Main navigation">
               {navItems.map((item) => (
                 <NavLink

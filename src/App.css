@@ -116,6 +116,32 @@
   padding: 0.8rem 0;
 }
 
+.mobile-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid rgba(127, 71, 39, 0.16);
+  border-radius: 0.95rem;
+  background: rgba(255, 252, 247, 0.92);
+  color: #8d3d1d;
+  box-shadow: 0 14px 36px rgba(81, 38, 21, 0.08);
+}
+
+.mobile-nav-toggle span {
+  display: block;
+  width: 1.15rem;
+  height: 0.14rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.mobile-nav-toggle span + span {
+  margin-top: 0.22rem;
+}
+
 .brand-lockup {
   display: flex;
   align-items: center;
@@ -2218,6 +2244,10 @@
 }
 
 @media (max-width: 760px) {
+  .site-header {
+    backdrop-filter: blur(12px);
+  }
+
   .site-header__inner,
   .site-header__top-inner,
   .section-shell,
@@ -2225,8 +2255,31 @@
     width: min(1180px, calc(100% - 1.1rem));
   }
 
+  .site-header__top-inner,
+  .site-header__inner {
+    gap: 0.8rem;
+  }
+
+  .site-header__top-inner {
+    align-items: flex-start;
+  }
+
+  .site-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.75rem 0;
+  }
+
   .brand-title {
     font-size: 1.05rem;
+  }
+
+  .brand-copy {
+    min-width: 0;
+  }
+
+  .brand-subtitle {
+    font-size: 0.78rem;
   }
 
   .brand-mark {
@@ -2240,10 +2293,62 @@
     height: 3.2rem;
   }
 
+  .brand-lockup {
+    min-width: 0;
+    gap: 0.8rem;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-self: end;
+  }
+
+  .nav-panel {
+    display: none;
+    width: 100%;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding: 0.25rem 0 0.1rem;
+  }
+
+  .nav-panel--open {
+    display: flex;
+  }
+
+  .main-nav,
   .header-actions,
   .site-footer__inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .main-nav,
+  .header-actions {
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .header-actions .button {
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .top-strip,
+  .top-strip--contact {
+    width: 100%;
+  }
+
+  .top-strip--contact {
+    gap: 0.4rem 0.7rem;
+  }
+
+  .top-strip--contact .top-strip__owner {
+    width: 100%;
+    border-right: 0;
+    padding-right: 0;
   }
 
   .bullet-grid,
@@ -2442,6 +2547,10 @@
     padding-right: 0;
   }
 
+  .top-strip a {
+    white-space: nowrap;
+  }
+
   .nav-panel,
   .booking-strip {
     border-radius: 1.3rem;
@@ -2467,6 +2576,6 @@
   }
 
   .page-main {
-    padding-top: 7.6rem;
+    padding-top: 8.6rem;
   }
 }
