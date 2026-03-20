@@ -372,17 +372,22 @@
 }
 
 .cinema-hero__copy {
-  max-width: 72rem;
+  max-width: none;
 }
 
 .cinema-hero__copy h1 {
   margin: 0;
   max-width: none;
   color: #fff9f0;
-  font-size: clamp(2.05rem, 4.3vw, 4rem);
-  line-height: 0.94;
-  white-space: nowrap;
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  line-height: 1;
+  white-space: normal;
+  letter-spacing: -0.03em;
   animation: fadeRise 900ms ease both;
+}
+
+.cinema-hero__heading--typed {
+  min-height: 4.2em;
 }
 
 .typed-line {
@@ -415,6 +420,10 @@
   color: rgba(255, 241, 227, 0.84);
   font-size: 0.98rem;
   animation: fadeRise 1000ms ease both;
+}
+
+.cinema-hero__text--typed {
+  min-height: 8.5rem;
 }
 
 .cinema-hero__actions {
@@ -2495,10 +2504,29 @@
     white-space: normal;
   }
 
+  .cinema-hero__heading--typed {
+    min-height: 4.8em;
+  }
+
   .typed-line {
-    min-height: 2.8rem;
+    width: 100%;
+    min-height: 3.2em;
     font-size: clamp(1.95rem, 9.6vw, 3rem);
-    line-height: 1;
+    line-height: 1.05;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .typed-word {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .cinema-hero__text--typed {
+    min-height: 11rem;
   }
 
   .experience-band {

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
 import ScrollToTop from './ScrollToTop'
 import { company, navItems } from '../data/siteContent'
 import useReveal from '../hooks/useReveal'
@@ -10,11 +10,6 @@ function Layout() {
   useReveal()
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
-  const location = useLocation()
-
-  useEffect(() => {
-    setIsMobileNavOpen(false)
-  }, [location.pathname])
 
   const handleNewsletterSubmit = (event) => {
     event.preventDefault()
@@ -27,6 +22,10 @@ function Layout() {
     const message = `Hello, I want to subscribe for travel offers and updates. My email is: ${email}`
     window.open(`${company.whatsappHref}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
     setNewsletterEmail('')
+  }
+
+  const closeMobileNav = () => {
+    setIsMobileNavOpen(false)
   }
 
   return (
@@ -52,7 +51,7 @@ function Layout() {
         </div>
 
         <div className="site-header__inner">
-          <NavLink className="brand-lockup" to="/">
+          <NavLink className="brand-lockup" onClick={closeMobileNav} to="/">
             <img alt="Balaghat Tour and Travels logo" className="brand-mark brand-mark--image" decoding="async" fetchPriority="high" src={LOGO_SRC} />
             <span className="brand-copy">
               <span className="brand-title">{company.name}</span>
@@ -79,6 +78,7 @@ function Layout() {
                 <NavLink
                   key={item.path}
                   className={({ isActive }) => `nav-link${isActive ? ' nav-link--active' : ''}`}
+                  onClick={closeMobileNav}
                   to={item.path}
                 >
                   {item.label}
@@ -172,8 +172,8 @@ function Layout() {
           <div className="footer-bottom">
             <p>&copy; 2026 {company.name}. All rights reserved.</p>
             <div className="footer-bottom__links">
-              <a href="#/privacy">Privacy Policy</a>
-              <a href="#/terms">Terms of Service</a>
+              <NavLink onClick={closeMobileNav} to="/privacy">Privacy Policy</NavLink>
+              <NavLink onClick={closeMobileNav} to="/terms">Terms of Service</NavLink>
             </div>
             <div className="footer-bottom__socials" aria-label="Social links">
               <a className="footer-social footer-social--whatsapp" href={company.whatsappHref} rel="noreferrer" target="_blank">

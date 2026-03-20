@@ -1,4 +1,4 @@
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
@@ -11,7 +11,7 @@ import './App.css'
 
 function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <Routes>
         <Route element={<Layout />} path="/">
           <Route element={<HomePage />} index />
@@ -24,7 +24,7 @@ function App() {
           <Route element={<Navigate replace to="/" />} path="*" />
         </Route>
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   )
 }
 

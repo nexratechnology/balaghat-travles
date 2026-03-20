@@ -29,9 +29,9 @@ npm run test:e2e
 
 - Hosting target: Vercel
 - Primary domain: `balaghattravels.com`
-- Routing mode: `HashRouter`
+- Routing mode: `BrowserRouter`
 
-Because the app uses `HashRouter`, route handling works safely on static hosting without extra SPA rewrite rules.
+The app now uses clean URLs with `BrowserRouter`. Vercel SPA rewrites are configured in `vercel.json` so routes like `/about` and `/packages` resolve correctly on refresh.
 
 ## Key Production Notes
 

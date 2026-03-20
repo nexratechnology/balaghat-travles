@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import Seo from '../components/Seo'
 import SectionHeader from '../components/SectionHeader'
 import { mediaGallery } from '../data/siteContent'
+import { pageSeo } from '../seo'
 
 function GalleryPage() {
   const featuredGallery = mediaGallery.slice(0, 10)
@@ -32,6 +34,8 @@ function GalleryPage() {
 
   return (
     <>
+      <Seo {...pageSeo.gallery} />
+
       <section className="section-shell contact-hero reveal">
         <div className="contact-hero__media">
           {galleryHeroImages.map((image, index) => (

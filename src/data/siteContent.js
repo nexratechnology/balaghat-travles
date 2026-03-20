@@ -1,11 +1,13 @@
 export const company = {
   name: 'Balaghat Tour and Travels',
+  siteUrl: 'https://balaghattravels.com',
+  location: 'Balaghat, Madhya Pradesh, India',
   phoneLabel: '+91 7999559232',
   phoneHref: 'tel:+917999559232',
   whatsappHref: 'https://wa.me/917999559232',
   emailLabel: 'info@balaghattours.com',
   emailHref: 'mailto:info@balaghattours.com',
-  instagramHref: 'https://www.instagram.com/',
+  instagramHref: 'https://www.instagram.com/balaghattravels/',
   tagline: 'Road journeys from Balaghat across India, Nepal, Bhutan, and custom spiritual circuits.',
 }
 

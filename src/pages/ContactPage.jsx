@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import Seo from '../components/Seo'
 import SectionHeader from '../components/SectionHeader'
 import { company, faqs, mediaGallery } from '../data/siteContent'
+import { pageSeo } from '../seo'
 
 function ContactPage() {
   const [error, setError] = useState('')
@@ -65,6 +67,8 @@ function ContactPage() {
 
   return (
     <>
+      <Seo {...pageSeo.contact} />
+
       <section className="section-shell contact-hero reveal">
         <div className="contact-hero__media">
           {contactHeroImages.map((image, index) => (

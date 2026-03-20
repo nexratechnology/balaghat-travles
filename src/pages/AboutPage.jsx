@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import Seo from '../components/Seo'
 import { mediaGallery } from '../data/siteContent'
+import { pageSeo } from '../seo'
 
 const values = [
   {
@@ -49,6 +51,8 @@ function AboutPage() {
 
   return (
     <>
+      <Seo {...pageSeo.about} />
+
       <section className="section-shell about-hero reveal">
         <div className="about-hero__media">
           <img

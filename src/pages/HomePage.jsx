@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import Seo from '../components/Seo'
 import SectionHeader from '../components/SectionHeader'
 import {
   bookingSteps,
@@ -8,43 +9,45 @@ import {
   mediaGallery,
   testimonials,
   touristHighlights,
-  touristPlaces,
 } from '../data/siteContent'
+import { pageSeo } from '../seo'
+
+const heroHeading =
+  'Rediscover soulful road journeys filled with sacred places, natural beauty, peaceful escapes, and meaningful moments for families, couples, groups, and solo travelers.'
+
+const heroDescription =
+  'From temple routes and spiritual darshan to marble valleys, waterfalls, forests, and mountain roads, every trip is designed to inspire peace, togetherness, and lasting memories. Whether you are planning a family holiday, a devotional yatra, a romantic getaway, or a solo journey to reconnect with yourself, the road ahead becomes part of the experience.'
 
 function HomePage() {
   const heroImages = mediaGallery.map((item) => item.image)
-  const [phraseIndex, setPhraseIndex] = useState(0)
-  const [typedText, setTypedText] = useState('')
-  const [isDeleting, setIsDeleting] = useState(false)
   const [activeHighlight, setActiveHighlight] = useState(0)
   const [activeHeroImage, setActiveHeroImage] = useState(0)
+  const [typedHeroHeading, setTypedHeroHeading] = useState('')
+  const [typedHeroDescription, setTypedHeroDescription] = useState('')
 
   useEffect(() => {
-    const phrase = touristPlaces[phraseIndex]
-    const typingDelay = isDeleting ? 18 : 34
-    const completedTyping = !isDeleting && typedText === phrase
-    const completedDeleting = isDeleting && typedText === ''
-    const timeoutDelay = completedTyping ? 5000 : typingDelay
+    if (typedHeroHeading === heroHeading) {
+      return undefined
+    }
 
     const timeout = window.setTimeout(() => {
-      if (completedTyping) {
-        setIsDeleting(true)
-        return
-      }
-
-      if (completedDeleting) {
-        setIsDeleting(false)
-        setPhraseIndex((current) => (current + 1) % touristPlaces.length)
-        return
-      }
-
-      setTypedText((current) =>
-        isDeleting ? phrase.slice(0, current.length - 1) : phrase.slice(0, current.length + 1),
-      )
-    }, timeoutDelay)
+      setTypedHeroHeading(heroHeading.slice(0, typedHeroHeading.length + 1))
+    }, 12)
 
     return () => window.clearTimeout(timeout)
-  }, [isDeleting, phraseIndex, typedText])
+  }, [typedHeroHeading])
+
+  useEffect(() => {
+    if (typedHeroDescription === heroDescription) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(() => {
+      setTypedHeroDescription(heroDescription.slice(0, typedHeroDescription.length + 1))
+    }, 14)
+
+    return () => window.clearTimeout(timeout)
+  }, [typedHeroDescription])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -64,6 +67,8 @@ function HomePage() {
 
   return (
     <>
+      <Seo {...pageSeo.home} />
+
       <section className="cinema-hero">
         <div className="cinema-hero__media">
           {heroImages.map((image, index) => (
@@ -85,13 +90,11 @@ function HomePage() {
 
         <div className="section-shell cinema-hero__content">
           <div className="cinema-hero__copy reveal">
-            <h1>Trusted road journeys from Balaghat to</h1>
-            <div className="typed-line" aria-live="polite">
-              <span className="typed-word">{typedText || touristPlaces[0]}</span>
-            </div>
-            <p className="cinema-hero__text">
-              Family tours, pilgrimage routes, group departures, and Nepal-Bhutan journeys with direct booking
-              support on phone and WhatsApp.
+            <h1 aria-live="polite" className="cinema-hero__heading cinema-hero__heading--typed">
+              {typedHeroHeading}
+            </h1>
+            <p aria-live="polite" className="cinema-hero__text cinema-hero__text--typed">
+              {typedHeroDescription}
             </p>
 
             <div className="hero__actions cinema-hero__actions">

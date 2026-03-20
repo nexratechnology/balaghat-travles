@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import Seo from '../components/Seo'
 import SectionHeader from '../components/SectionHeader'
 import { featuredPackages, mediaGallery, packageCatalogue } from '../data/siteContent'
+import { pageSeo } from '../seo'
 
 function PackagesPage() {
   const packageHeroImages = mediaGallery.slice(0, 6).map((item) => item.image)
@@ -31,6 +33,8 @@ function PackagesPage() {
 
   return (
     <>
+      <Seo {...pageSeo.packages} />
+
       <section className="section-shell packages-hero reveal">
         <div className="packages-hero__media">
           {packageHeroImages.map((image, index) => (
